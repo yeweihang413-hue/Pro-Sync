@@ -1,8 +1,8 @@
 <img src="AppIcon.png" alt="Pro Sync" width="96">
 
-# Pro Sync 0.8.2 · Logic Pro 现场控制器 / Live Playback Controller
+# Pro Sync 0.8.3 · Logic Pro 现场控制器 / Live Playback Controller
 
-[中文](#中文使用说明) · [English](#english-guide) · [下载 / Download](https://github.com/yeweihang413-hue/Pro-Sync/releases/tag/V0.8.2)
+[中文](#中文使用说明) · [English](#english-guide) · [下载 / Download](https://github.com/yeweihang413-hue/Pro-Sync/releases/tag/V0.8.3)
 
 ## 中文使用说明
 
@@ -13,7 +13,7 @@ Apple 芯片，macOS 14 及以上。本机临时签名版本。在 Logic Pro 13.
 
 ## 激活、时间和更新
 
-首次使用请复制设备码发给发布者，再导入收到的 .prosynclicense 文件。请单独保存授权文件。换设备需重新签发。启动时本地验证，激活后演出无需联网。
+首次使用请在开放期间联网点击「立即激活」。应用从 GitHub 读取开放状态，设备码不会上传。成功后本机离线可用，即使关闭入口也不会中断演出。换设备或清除本地凭据后需重新激活。0.8.2 已有授权继续有效，可通过「恢复已有授权」重新导入。
 
 在设置中分别开启现实时间和工程时间。工程时间依赖辅助功能、实时读取和 Logic 轨道窗口 LCD 的时分秒显示。无法读取时显示占位符。启动检查更新可关闭。停止播放和录音后在设置里检查更新，确认下载，通过验证后再确认安装并重启。应用需放在可写目录。旧版请手动下载，升级后请复查辅助功能权限。
 
@@ -90,7 +90,7 @@ Pro Sync is a live playback controller for Logic Pro. Build a setlist, jump betw
 
 ### Activation, clocks and updates
 
-Send the device code to the publisher and import the returned .prosynclicense file. Keep a copy. A different Mac needs a new license. Startup validation works offline.
+Select Activate while activation is open. Pro Sync checks the signed status on GitHub without sending a device code. Activation remains valid offline after the window closes. Activate again after changing Macs or clearing credentials. Existing 0.8.2 licenses remain valid and can be imported via Restore previous license.
 
 Enable Clock and Timecode separately in settings. Timecode needs Accessibility, live reading and a visible hours/minutes/seconds LCD in Logic’s Tracks window. Disable launch checks if preferred. Stop playback and recording, check for updates and confirm download. After verification, confirm installation and restart. Use a writable folder and recheck Accessibility after upgrading.
 

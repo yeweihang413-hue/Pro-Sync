@@ -1,5 +1,21 @@
 # 更新日志 / Changelog
 
+## Pro Sync 0.8.3
+
+下载 **Pro-Sync-0.8.3-macOS-arm64.zip**，解压后将应用移到「应用程序」。支持 Apple 芯片 Mac，要求 macOS 14 或更高版本。本版采用临时签名，未经 Apple 公证。
+
+- 首次使用请在开放期间联网点击「立即激活」。设备码留在本机，无需发送给发布者。
+- 激活后可离线演出。关闭入口只影响新激活。
+- 0.8.2 已有授权继续有效。已激活用户可在停止播放和录音后，从设置中检查更新。请在演出前完成升级和排练。
+
+### English
+
+Download **Pro-Sync-0.8.3-macOS-arm64.zip**, unzip it and move the app to Applications. Requires Apple silicon and macOS 14 or later. Ad hoc signed and not notarized by Apple.
+
+- Select **Activate** online while activation is open. Your device code stays on your Mac.
+- Once activated, Pro Sync works offline even after the activation window closes.
+- Existing 0.8.2 licenses remain valid. Activated users can stop playback and recording, then check for updates in Settings. Update and rehearse before performing.
+
 ## Pro Sync 0.8.2
 
 **升级前请留意** 本版开始需要设备授权。请保留原版本，先在排练时激活并验证新版本。Apple 芯片，macOS 14+，临时签名，未经 Apple 公证。
