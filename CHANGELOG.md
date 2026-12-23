@@ -1,0 +1,22 @@
+# 更新日志 / Changelog
+
+## Pro Sync 0.8.2
+
+**升级前请留意** 本版开始需要设备授权。请保留原版本，先在排练时激活并验证新版本。Apple 芯片，macOS 14+，临时签名，未经 Apple 公证。
+
+- 下载下方 **Pro-Sync-0.8.2-macOS-arm64.zip**，解压并移入应用程序。首次打开复制设备码给发布者，导入返回的 .prosynclicense 文件。激活后可离线演出，同一台 Mac 后续升级沿用授权。
+- 点击标记行定位并播放，循环勾选区更大。设置中保留立即跳转和循环段尾模式，新增单击段尾切换、双击立即跳转。优化连续向后定位，减少等待播放头回传的时间。
+- 现实时间和 Logic 工程时间可单独开关，开启两项时上下显示。
+- 新增应用及资源完整性验证。可在设置中检查 GitHub 更新，下载和安装分别确认。0.8.1 需要手动升级。
+
+## English
+
+**Activation required from this release.** Keep your previous build and rehearse before switching. Apple silicon, macOS 14+, ad hoc signed and not notarized.
+
+- Extract **Pro-Sync-0.8.2-macOS-arm64.zip** and move the app to Applications. Send the device code to the publisher and import the returned .prosynclicense file. Activation works offline and persists across compatible updates on the same Mac.
+- Click a cue row to locate and play. Larger loop controls. Choose immediate, loop end, or single click to queue at section end and double click to jump now. Fewer commands for forward jumps and less waiting for position feedback.
+- Independently toggle the clock and Logic timecode.
+- Added integrity checks and verified GitHub updates with separate download and installation prompts. Upgrade manually from 0.8.1.
+
+## 0.8.1
+新版图标和中英文说明。Updated app icon and bilingual guide.

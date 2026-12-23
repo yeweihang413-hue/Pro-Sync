@@ -1,8 +1,8 @@
 <img src="AppIcon.png" alt="Pro Sync" width="96">
 
-# Pro Sync 0.8.1 · Logic Pro 现场控制器 / Live Playback Controller
+# Pro Sync 0.8.2 · Logic Pro 现场控制器 / Live Playback Controller
 
-[中文](#中文使用说明) · [English](#english-guide) · [下载 / Download](https://github.com/yeweihang413-hue/Pro-Sync/releases/tag/V0.8.1)
+[中文](#中文使用说明) · [English](#english-guide) · [下载 / Download](https://github.com/yeweihang413-hue/Pro-Sync/releases/tag/V0.8.2)
 
 ## 中文使用说明
 
@@ -10,6 +10,12 @@
 
 
 Apple 芯片，macOS 14 及以上。本机临时签名版本。在 Logic Pro 13.0 的中文界面测试。真实音频由 Logic 播放，离线演示不发 MIDI。
+
+## 激活、时间和更新
+
+首次使用请复制设备码发给发布者，再导入收到的 .prosynclicense 文件。请单独保存授权文件。换设备需重新签发。启动时本地验证，激活后演出无需联网。
+
+在设置中分别开启现实时间和工程时间。工程时间依赖辅助功能、实时读取和 Logic 轨道窗口 LCD 的时分秒显示。无法读取时显示占位符。启动检查更新可关闭。停止播放和录音后在设置里检查更新，确认下载，通过验证后再确认安装并重启。应用需放在可写目录。旧版请手动下载，升级后请复查辅助功能权限。
 
 ## 首次连接
 
@@ -22,8 +28,8 @@ Apple 芯片，macOS 14 及以上。本机临时签名版本。在 Logic Pro 13.
 
 - 主页面显示歌曲、段落和控制，点击左上角「推子」进入混音页面，点击「演出」返回。位置以 Logic 控制面板的 Beats 回传为准，当前段落会高亮。没有可靠回传时，请勿依赖自动停止。
 - 默认优先读取 Logic 的实时标记列表。新版按照「前奏」「Intro」、歌曲名和段落名的组合分歌。推荐使用「歌名｜前奏」「歌名｜主歌」「歌名｜副歌」或反复出现的前奏分组。没有标题时显示歌曲编号。分歌依赖标记名称，无法从没有任何标记的音频中准确判断曲界。这里的演出工程指 Logic 工程，不直接打开 Ableton .als 文件。
-- 拖动左侧歌曲改变演出顺序，或从「…」上移、下移。点歌名浏览段落，点三角从歌首播放，点「…」可只定位到歌首。右侧段落名用于定位，三角用于定位并播放。上一标记和下一标记始终按 Logic 时间线移动。曲目顺序和分组按本机工程路径保存。
-- 在「管理」中创建、重命名和整理文件夹。点段落编号多选后可将段落拖给左侧歌曲。Logic 标记不会移动。自动分组后的名称和边界请在演出前核对，尤其是重名段落、变拍号、移动或删除标记、切换工程时。
+- 拖动左侧歌曲改变演出顺序，或从「…」上移、下移。点歌名浏览段落，点三角从歌首播放，点「…」可只定位到歌首。点右侧标记行定位并播放。上一标记和下一标记始终按 Logic 时间线移动。曲目顺序和分组按本机工程路径保存。
+- 在「管理」中创建、重命名和整理文件夹。按住 ⌘ 点标记行多选后可将段落拖给左侧歌曲。Logic 标记不会移动。自动分组后的名称和边界请在演出前核对，尤其是重名段落、变拍号、移动或删除标记、切换工程时。
 - 识别到多首各含多个段落的歌曲后默认打开「歌尾停止并准备下一首」。可从左下角关闭。歌尾采用最后一段的有效长度、下一首的起点或工程结束位置。如果工程结束远晚于音频，请将播放头放在最后一段内的实际结束位置，点该歌曲「… → 用当前播放头设为歌尾」。也可将该歌末尾的结束标记命名为「END」。应用收到停止回传后会定位到曲目单下一首，等待你按播放。最后一首停止后不自动从头开始。循环和手动跳转优先。
 - 提示音默认关闭。打开「段落提示音」后，应用按「提示提前量」播放匹配的 GuideCues，例如主歌 1 对应 Verse-1。每个段落可选具体文件或静音。
 - 「提示音输出」同时控制段落提示和 GuideCues 试听。默认跟随 Mac 系统输出。要送往独立监听，请选择声卡，再选立体声对或单声道，例如 Scarlett 4i4 → Output 3–4。声卡内部路由决定物理接口，请先确认监听分配。内置提示为单声道，选择立体声对时左右输出相同。
@@ -43,8 +49,9 @@ Apple 芯片，macOS 14 及以上。本机临时签名版本。在 Logic Pro 13.
 打开右上角齿轮，在「循环时切换标记」中选择模式。应用会记住选择。
 
 - **立即跳转（默认）** 保留原来的操作，点击后立即定位。
-- **当前标记播完再跳** 循环播放标记 2 时，点击标记 3 的名称、播放键或顶部「下一标记」，本轮标记 2 播完后解除它的循环并自然进入标记 3。标记 3 如果也勾选了循环，就会接着循环。非循环播放时仍立即跳转。
-- 左栏「段尾切至」显示目标。重新点击其他可用目标可替换，点 × 可取消并继续循环。暂停保留等待，Pro Sync 停止键、取消当前循环或切回立即模式会清除等待。
+- **循环段尾** 循环播放标记 2 时，点击标记 3 或顶部「下一标记」，本轮标记 2 播完后解除它的循环并自然进入标记 3。标记 3 如果也勾选了循环，就会接着循环。非循环播放时仍立即跳转。
+- **单击 / 双击** 播放中单击其他标记排队，当前段结束后切换，即使没有勾选循环也生效。双击立即切换。末段需有明确终点。
+- 「段尾切至」显示目标。重新点击其他可用目标可替换，点 × 可取消并继续循环。暂停保留等待，Pro Sync 停止键、取消当前循环或切回立即模式会清除等待。
 - 顺接下一段无需发送定位命令。跨段切换受 Logic 回传延迟及定位能力限制。第 9 段起也可直接点选目标。
 
 ## GuideCues 与语言
@@ -66,7 +73,7 @@ Apple 芯片，macOS 14 及以上。本机临时签名版本。在 Logic Pro 13.
 4. 未授权时，程序通过媒体路径识别已保存的工程。也可以在「标记来源」手选 .logicx 工程包。此时只跟随磁盘快照，尚未写盘的编辑需等自动保存或在 Logic 按 ⌘S。没有媒体时，建议启用实时读取。手选文件及 MIDI 文件模式不会自动切换工程，点「自动跟随 Logic 工程」可退出。
 5. 本版按本机 Logic Pro 13 中文环境、4/4 拍、十六分音符分割测试。其他界面语言、时间格式、变拍号和控制面板配置可能影响识别。跟随 MIDI 文件时，只在标记数和间距一致时按已读工程校正整体偏移。
 
-- Logic 的标准 Mackie Control 绝对定位键只有 F1 到 F8。后续标记用第 8 段作为基准，快速发送所需的向后定位指令，检查回传。定位未确认时请先核对工程与列表来源。
+- Logic 的标准 Mackie Control 绝对定位键只有 F1 到 F8。后续标记用第 8 段或已到达的后续段作为基准，快速发送所需的向后定位指令，检查回传。定位未确认时请先核对工程与列表来源。
 - 右上角太阳或月亮切换黑白风格。
 
 ## 源码
@@ -80,6 +87,12 @@ Apple 芯片，macOS 14 及以上。本机临时签名版本。在 Logic Pro 13.
 ## English guide
 
 Pro Sync is a live playback controller for Logic Pro. Build a setlist, jump between sections, loop a passage and control the mixer while Logic plays the audio. Demo mode is silent and sends no MIDI.
+
+### Activation, clocks and updates
+
+Send the device code to the publisher and import the returned .prosynclicense file. Keep a copy. A different Mac needs a new license. Startup validation works offline.
+
+Enable Clock and Timecode separately in settings. Timecode needs Accessibility, live reading and a visible hours/minutes/seconds LCD in Logic’s Tracks window. Disable launch checks if preferred. Stop playback and recording, check for updates and confirm download. After verification, confirm installation and restart. Use a writable folder and recheck Accessibility after upgrading.
 
 ### Install and connect
 
@@ -108,17 +121,17 @@ Without Accessibility access, automatic detection uses the project's open media 
 ### Build and run a setlist
 
 - Use song names and section labels such as “First Song | Intro” and “First Song | Chorus”. Repeated Intro markers can start new songs. Review automatic grouping, especially after moving markers or reusing names. Pro Sync reads Logic markers and cannot infer boundaries from unmarked audio or open Ableton Live projects.
-- Drag songs to reorder the performance or use **… → Move up / Move down**. This leaves the Logic timeline intact. Click a title to browse, the triangle to start a song or **Cue song** to locate without starting. Click a section name to locate or its triangle to play. Previous and Next follow Logic timeline order.
-- Use **Edit** to create or rename folders. Select multiple marker numbers and drag them to a song. Grouping and setlist order are saved locally per project path.
+- Drag songs to reorder the performance or use **… → Move up / Move down**. This leaves the Logic timeline intact. Click a title to browse, the triangle to start a song or **Cue song** to locate without starting. Click a section row to locate and play. Previous and Next follow Logic timeline order.
+- Use **Edit** to create or rename folders. Command-click multiple rows and drag them to a song. Grouping and setlist order are saved locally per project path.
 - **Stop and cue next song** can turn on automatically for multiple multi-section songs. Pro Sync uses the final marker’s valid length, the next song boundary or the project end. If audio ends earlier, position the playhead in the final section and choose **… → Set end at playhead**. Alternatively, use END as the final marker. After Logic confirms stop, the next song in setlist order is cued and waits for Play. The last song stops without wrapping.
 
 ### Loops and jumps
 
 Use **Loop cue** on a section or the main Loop button. Future sections are armed for entry. Pause retains loop selections for this session. Uncheck to continue normally. If the last section has no usable end, add an end marker. Pro Sync sends locate commands and may turn off Logic Cycle. It does not restore the previous Cycle state. Leave Pro Sync running. Loop returns are disabled while recording.
 
-Under **While looping**, choose **Jump immediately** or **Finish current marker**. The second option waits for the current pass to end. Click another target to replace the queued jump or × to cancel it. Stop, leaving the loop or switching to immediate mode clears the queue. Adjacent sections can play through naturally.
+Under **While looping**, choose **Immediate**, **Loop end** or **Click / Double**. In the third mode, click another row during playback to queue it at section end even without looping, or double-click to jump now. Add an end marker if the last section has no end. The second option waits for the current pass to end. Click another target to replace the queued jump or × to cancel it. Stop, leaving the loop or switching to immediate mode clears the queue. Adjacent sections can play through naturally.
 
-Mackie Control has eight direct marker keys. Later targets use marker 8 followed by forward steps and position checks. MIDI feedback and software scheduling introduce latency. Rehearse loops, stops and transitions before a show. Sample-accurate switching is not guaranteed.
+Mackie Control has eight direct marker keys. Later targets use marker 8 or a later current marker followed by forward steps and position checks. MIDI feedback and software scheduling introduce latency. Rehearse loops, stops and transitions before a show. Sample-accurate switching is not guaranteed.
 
 ### Guide cues
 
