@@ -2,7 +2,7 @@
 
 # Pro Sync 0.8.3 · Logic Pro 现场控制器 / Live Playback Controller
 
-[中文](#中文使用说明) · [English](#english-guide) · [下载 / Download](https://github.com/yeweihang413-hue/Pro-Sync/releases/tag/V0.8.3)
+[中文](#中文使用说明) · [English](#english-guide) · [下载 / Download](https://github.com/yeweihang413-hue/Pro-Sync/releases/tag/V0.8.3) · [支持我们 / Support](https://pro-sync-support.pages.dev/)
 
 ## 中文使用说明
 
