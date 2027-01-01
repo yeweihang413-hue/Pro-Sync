@@ -1,15 +1,25 @@
 <img src="AppIcon.png" alt="Pro Sync" width="96">
 
-# Pro Sync 0.9.3 · Logic Pro 现场控制器 / Live Playback Controller
+# Pro Sync 0.10.0 · Logic Pro 现场控制器 / Live Playback Controller
 
-[中文](#中文使用说明) · [English](#english-guide) · [下载 / Download](https://github.com/yeweihang413-hue/Pro-Sync/releases/tag/V0.9.3) · [请我们喝杯咖啡 / Buy us a coffee](https://pro-sync-support.pages.dev/)
+[中文](#中文使用说明) · [English](#english-guide) · [下载 / Download](https://github.com/yeweihang413-hue/Pro-Sync/releases/tag/V0.10.0) · [请我们喝杯咖啡 / Buy us a coffee](https://pro-sync-support.pages.dev/)
 
 ## 中文使用说明
 
-先退出旧版，解压后从独立目录打开 **Pro Sync.app**。两台都使用 0.9.3，双机协议与旧版不互通。多版本同时运行会争用 MIDI 端口。本版采用本机临时签名，未经 Apple 公证，首次打开时 macOS 可能提示需要批准。
+先退出旧版，解压后从独立目录打开 **Pro Sync.app**。双机演出建议两台都使用 0.10.0。多版本同时运行会争用 MIDI 端口。本版采用本机临时签名，未经 Apple 公证，首次打开时 macOS 可能提示需要批准。
 
 
 Apple 芯片，macOS 14 及以上。本机临时签名版本。原有控制功能曾在中文 Logic Pro 13.0 测试。本次新功能已做单机回环测试，尚需双机与演出设备联调。真实音频由 Logic 播放，离线演示不发 MIDI。
+
+## 用手机和 iPad 控制 Mac
+
+1. 先打开 Mac 上的 Pro Sync，连接 Logic 并确认本机能控制播放。点顶部蓝色的「移动控制」，选择一个网络接口，点「开启控制」。如系统询问，请允许本地网络和传入连接。先在 Mac 演示模式中熟悉操作，切换模式后需重新连接。
+2. **无线** 让手机或 iPad 与 Mac 接入同一可信局域网，在 Mac 选择 Wi-Fi 地址。访客网络或启用客户端隔离的路由器可能阻止设备互访。
+3. **USB-C 对 USB-C** 使用可传数据的线直连，解锁设备并信任 Mac。支持个人热点的 iPhone 或蜂窝版 iPad 可开启个人热点，确认 Mac 网络设置中设备的 USB 接口已连通。也可以使用 Mac 已配置的 USB 网络共享。等待接口列表自动更新，再选择对应 USB 或共享网络的 IPv4 地址。关闭 Wi-Fi 后验证仍可控制。Wi-Fi 版 iPad 需要 Mac 提供可用 USB 网络。若只有充电或文件同步，浏览器无法直连。
+4. 用系统相机扫描 Mac 的二维码即可打开本地网页，无需访问互联网。也可在[官网移动控制台](https://pro-sync.pages.dev/remote/#connect)输入 Mac 显示的地址，进入 Mac 页面后再输入六位码。默认端口 52180 可省略。端口占用时会自动改用可用端口，请复制完整地址。每台设备用新码，三分钟换码一次。「换码」保留已连接设备。「关闭并断开」撤销所有配对，播放继续。
+5. 网页显示 Mac 的歌曲分组、标记、播放键下方的时间码及混音回传。选曲、切段、排队、循环和播放操作沿用 Mac 的 Logic 与双机控制。混音和手动 CUE 需在 Mac 逐项允许。推子锁、CUE 发送开关及路由仍然有效。录音、备机跟随或等待 Logic 回传时只读。短暂断线时网页暂停控制并自动重试，恢复后重新读取状态，不会重发旧指令。顶部按钮变绿并显示在线设备数时，说明已连接。切换网络、长时间休眠或重启服务后请重新扫码。
+
+仅限可信的专用网络，本地 HTTP 未加密。请勿公开二维码、配对码或转发端口。请在实际演出设备上测试延迟、断线恢复和 CUE 路由。时间码用于查看，网页不传输音频。
 
 ## 播放键下方的时间码
 
@@ -155,7 +165,13 @@ Pro Sync is a live playback controller for Logic Pro. Build a setlist, jump betw
 
 ### Rehearsal features
 
-Quit previous versions and use 0.9.3 on both Macs. The pairing protocol has changed. Keep it in a separate folder. The new features have passed local loopback tests. Rehearse on both physical Macs and show hardware before use.
+Quit previous versions and use 0.10.0 on both Macs. Keep it in a separate folder. The new features have passed local loopback tests. Rehearse on both physical Macs and show hardware before use.
+
+### Mobile control
+
+Click the blue Remote button in the top toolbar. The button turns green when devices are connected. Choose a trusted local Wi-Fi or USB IPv4 interface and start the server. Scan the QR code with Camera, or enter the address at https://pro-sync.pages.dev/remote/#connect and enter the six-digit code on the Mac-hosted page. You can omit the default port 52180. If busy, Pro Sync selects a free port. Use the full address shown on your Mac. Each code works once and expires after three minutes. Local HTTP is unencrypted. Stop the server to revoke all devices without stopping playback.
+
+USB-C requires a data cable, trust approval and a working USB network such as USB Personal Hotspot on supported devices or Mac Internet sharing over USB. A Wi-Fi-only iPad needs a Mac-provided network. Verify the route with Wi-Fi off. Reconnect after network or mode changes. Mixing and manual MIDI CUE require explicit permissions. Following backups and recording are read-only. Rehearse on your hardware before live use.
 
 - Open MIDI CUE with Logic stopped. Map Pro Sync Lyrics and Pro Sync Lights in the receiving apps, or select hardware destinations. Keep these ports out of Logic instrument and synchronization inputs. Add Note, CC or PC actions per section. Offset 0 fires on entry. Loops retrigger cues. Test sends one live message even when Arm cues is off. Arm cues for playback. Demo and recording suppress output. Use Cue file to move a JSON cue sheet between matching projects. Import replaces the local cue list and preserves routing.
 - In [Logic Project Settings → Synchronization → MIDI](https://support.apple.com/en-us/102005), select Pro Sync MTC In and enable MTC. Select Pro Sync MTC or an external destination, then turn on Relay MTC. This passes through incoming quarter and full frames, without generating LTC.

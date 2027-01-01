@@ -1,5 +1,23 @@
 # 更新日志 / Changelog
 
+## Pro Sync 0.10.0
+
+**Pro Sync 0.10.0 · 构建 19** 适用于 Apple 芯片 Mac，要求 macOS 14 或更高版本。请下载 **Pro-Sync-0.10.0-macOS-arm64.zip**。应用采用本机临时签名，未经 Apple 公证。
+
+- 在 Mac 顶部点击蓝色「移动控制」，选择网络并开启。用手机或 iPad 的系统相机扫码，或打开[移动控制台](https://pro-sync.pages.dev/remote/)输入 Mac 地址和一次性配对码。设备上线后按钮变绿并显示数量。
+- 手机与 iPad 可同时查看当前曲目、段落和时间码，控制播放、暂停、停止、立即切段、段尾排队和循环。远程混音、手动 MIDI CUE 分别授权，录音和备机跟随期间只读。
+- 记住上次使用的接口，自动刷新网络列表。默认端口 52180 被占用时自动换端口。断线时暂停控制，恢复后读取 Mac 当前状态，忽略重复或过期指令。
+
+请使用可信局域网，本地 HTTP 未加密。USB-C 直连需要系统建立 USB 网络。网页不传输音频。已完成本机回环测试，演出前请用实际移动设备、网络和 Logic 工程排练。已安装 0.10.0 测试版的用户请退出后手动替换应用。
+
+**Pro Sync 0.10.0 · Build 19** requires Apple silicon and macOS 14 or later. The app is ad hoc signed and has not been notarized by Apple.
+
+- Click Remote in the top toolbar. Choose a network and scan the QR code or enter the Mac address at [Mobile control](https://pro-sync.pages.dev/remote/). Enter the one-time code on the Mac-hosted page.
+- Control playback, jump or queue sections, loop and view timecode from a phone and iPad. Mixer changes and manual MIDI cues require separate permissions. Recording and following backups are read-only.
+- Pro Sync remembers the last interface, refreshes network options and switches ports if 52180 is busy. Controls pause during dropouts. Reconnection refreshes state without replaying old commands.
+
+Use a trusted network. Local HTTP is unencrypted. USB-C requires an active USB network. Tested over local loopback. Rehearse with your devices and show project. If you have a previous 0.10.0 test build, quit and replace it manually.
+
 ## Pro Sync 0.9.3
 
 支持 Apple 芯片 Mac 和 macOS 14 及以上。请下载 **Pro-Sync-0.9.3-macOS-arm64.zip**。两台 Mac 都须升级到 0.9.3 并重新配对。应用采用临时签名，未经 Apple 公证。
