@@ -1,15 +1,79 @@
 <img src="AppIcon.png" alt="Pro Sync" width="96">
 
-# Pro Sync 0.8.3 · Logic Pro 现场控制器 / Live Playback Controller
+# Pro Sync 0.9.3 · Logic Pro 现场控制器 / Live Playback Controller
 
-[中文](#中文使用说明) · [English](#english-guide) · [下载 / Download](https://github.com/yeweihang413-hue/Pro-Sync/releases/tag/V0.8.3) · [请我们喝杯咖啡 / Buy us a coffee](https://pro-sync-support.pages.dev/)
+[中文](#中文使用说明) · [English](#english-guide) · [下载 / Download](https://github.com/yeweihang413-hue/Pro-Sync/releases/tag/V0.9.3) · [请我们喝杯咖啡 / Buy us a coffee](https://pro-sync-support.pages.dev/)
 
 ## 中文使用说明
 
-解压发布包，将 **Pro Sync.app** 移到「应用程序」。本版采用本机临时签名，未经 Apple 公证，首次打开时 macOS 可能提示需要批准。
+先退出旧版，解压后从独立目录打开 **Pro Sync.app**。两台都使用 0.9.3，双机协议与旧版不互通。多版本同时运行会争用 MIDI 端口。本版采用本机临时签名，未经 Apple 公证，首次打开时 macOS 可能提示需要批准。
 
 
-Apple 芯片，macOS 14 及以上。本机临时签名版本。在 Logic Pro 13.0 的中文界面测试。真实音频由 Logic 播放，离线演示不发 MIDI。
+Apple 芯片，macOS 14 及以上。本机临时签名版本。原有控制功能曾在中文 Logic Pro 13.0 测试。本次新功能已做单机回环测试，尚需双机与演出设备联调。真实音频由 Logic 播放，离线演示不发 MIDI。
+
+## 播放键下方的时间码
+
+演出、混音、MIDI CUE、双机备份共用同一块时间码显示，格式为「时、分、秒、帧」。鼠标悬停可以查看来源。打开 Logic 工程的 MTC 输出并选择 Pro Sync MTC In 后，即使不开启对外转发也能读取。正向 MTC 按完整序列显示，跳帧格式用分号区分。
+
+没有连续的 MTC 信号时，程序尝试读取 Logic 轨道窗口的 LCD，需要授权辅助功能并自动跟随实时工程。只能读到秒时，帧位显示 `--`。两个来源都失效时显示占位符。演示模式按模拟播放位置显示。设置里的「段落旁工程时间」只控制段落标题旁的额外时钟。
+
+## MIDI CUE 与时间码
+
+1. 按下文「首次连接」配置 Mackie Control，保留 Beats 回传。点顶部 **MIDI CUE**，或点演出页某段的 **CUE**。编辑页选择段落不会播放。停止播放后添加歌词屏或灯光事件，同一段可以有多条。
+2. 默认的虚拟输出分别叫 **Pro Sync Lyrics**、**Pro Sync Lights**、**Pro Sync MTC**。让接收软件监听对应端口，也可关闭相应输出开关后在 Pro Sync 选择硬件 MIDI 目的端。不要把演出端口接回 Logic 的乐器、控制面板或同步输入，避免误响和回路。设备离线时对应端口不发送。
+3. 例如在歌词软件中把 CH 1 的 Note 60 映射到指定页，在灯控软件中把 CH 2 的 PC 7 映射到场景。在 Pro Sync 给同一段配两条相符的消息。可用 CC 发送控制值。通道 1–16，数据 0–127，Note 力度 1–127，自动发 Note Off。部分设备把 PC 0 显示为第 1 个节目。需要接收方支持 MIDI 映射或配套转换器，本版不直接输出歌词文本、视频或 DMX。
+4. 偏移单位为拍，0 表示入段。循环返回会重发，建议用明确的页码或场景，避免「下一页」累计错位。按 **测试** 会在实机立即发送这一条，即使总开关关闭。核对后开启 **发送 CUE**。播放中途开启会略过已到达的事件。录音和演示不发送。CUE 跟随控制面板的音乐位置，依赖回传速度，无法保证帧精度。
+5. 时间码使用 **MIDI Time Code**。在 [Logic 工程设置 → 同步 → MIDI](https://support.apple.com/en-us/102005) 中将目的端设为 **Pro Sync MTC In** 并勾选 MTC。在 Pro Sync 开启 **转发 MTC**，播放时检查「转发中」。只转发 Logic 发来的四分之一帧和完整帧，沿用原帧率。没有输入就没有输出。此项独立于界面工程时间，不产生音频 LTC。
+6. CUE 按本机工程路径和标记位置保存。未保存的临时工程请先导出。移动标记或切换来源后请重新核对。通过 **CUE 文件** 导出 JSON，在备机同一标记表中导入。导入将替换该工程的 CUE，保留本机设备选择。开启状态不随文件转移。
+
+## 双机连接与故障排练
+
+**准备**　两台 Mac 各自打开相同的 Logic 工程和素材，核对速度图、音频缓冲、插件延迟、采样率和实际音频。关闭 Logic 自带循环，停播并退出录音，确认两边有标记和 Beats 回传。备机音频必须先送入独立监听或调音台的静音通道。两台都会发声。
+
+**网络**　在两台的「MIDI CUE → 双机备份」选择相同模式。点刷新检查本机 IPv4 地址。主机点「启动主机」，允许本地网络及入站连接。备机填写主机对应线路的 IPv4 地址和本次配对码，点击「连接并跟随」。不要公开配对码。
+
+| 模式 | 接法 | TCP 端口 | 从停止状态起播的预留时间 |
+| --- | --- | --- | --- |
+| 有线 | 同一交换机，或用网线直连两台以太网口，等待两端获得同网段 IPv4 | 49283 | 40 ms |
+| Wi-Fi | 同一无线局域网，允许设备互访，避免访客网络 | 49284 | 80 ms |
+| 有线 + Wi-Fi 双路 | 同时接通以上两路，建议独立网段，备机分别填写主机的两个地址 | 49283 和 49284 | 80 ms |
+
+**开始**　双路模式先确认两路都显示延时，再从主机 Pro Sync 点击标记起播。双方用往返测时估算时钟差，预留时间用于安排同步起播，不代表实测音频延时。定位、暂停、停止和循环回跳立即发送，双路指令只执行一次。请从主机 Pro Sync 操作，直接操作 Logic、混音、录音不会被镜像。软件校验标记名称、位置和顺序，不校验音频文件、速度图或效果器。
+
+**监测**　每路显示往返延时与最近约 3 秒的延时极差 Δ。超过 60 ms 的往返延时、超过 25 ms 的波动、单路降级、播放指令未确认、播放头停滞、状态不同或位置差超过 0.25 拍时有告警。拍差包含回传延时。先监听备机核对，必要时停播后从同一标记重启。
+
+### 播放中自动校正
+
+「双机备份」每约 100 ms 更新一次本机偏差。正值表示本机超前。两端记录实际 Beats 回传时刻，用最近 1.25 秒的播放速度在同一时刻比较位置。回传稀疏、抖动大、正在跳转或变速明显时可能显示「— ms」。它估算的是 Logic 播放头，无法测量声卡实际出声时刻。
+
+「备机自动校正」默认打开，可独立关闭。偏差稳定在 40–180 ms 达 2 秒，且链路、速度和位置可信时，备机预计主机到达下一标记的时刻，只向备机 Logic 发一次定位。每次校正后至少等待 20 秒。「已发校正」统计发送次数，请检查回传是否收敛。没有后续标记、有循环或待跳转、偏差过大时请人工核对。分段过疏时建议增加标记。定位可能造成备机短暂跳音，请排练验证。此功能无法连续变速或保证采样级同步。
+
+### 备机自动接管播放
+
+在备机打开「MIDI CUE → 接管与校准」。「自动接管」默认开启，可关闭改用手动模式。接管范围包括 Logic 播放控制、MIDI CUE 和 MTC。软件不接管两张声卡的音频，不遥控调音台，也不会在接管时调整增益、静音或输出路由。
+
+- **等待稳定跟播**。两台均在播放，标记表匹配，播放头向前推进，偏差不超过 0.25 拍并持续至少 0.3 秒，才会显示「已就绪」。跳转、暂停、停止、录音、循环回跳和定位确认期间可能需要重新确认。就绪仅表示播放控制可交接。
+- **主机失联**。双路中断一路不接管，另一条继续工作并尝试恢复失效线路。所有连接都已关闭，或所有心跳失效且最近跟播正常时，备机接管。心跳约每 50 ms 发送一次，静默超时约 600 ms，实际时间受系统调度影响。全断也可能只是网络隔离，此时原主机可能仍在播放。
+- **主机播放头停滞**。主机回传仍为播放但位置逾 1.2 秒不动，而备机近期已同步且还在推进时，备机可接管。此判定无法区分控制面板回传停滞和实际音频停顿。系统不检测声卡断声、音频静音或调音台故障。
+- **备机已接管**。备机继续现有播放，不重新起播或回跳。若仍在同一段，继承已确认的当前循环和待执行的段尾跳转。曲目分组、后续歌尾停止等使用备机本地设置。按主机最后确认的开关分别接管 CUE 和 MTC。不会自动切回原主机。恢复时先停播，再结束接管并重新配对。
+- **MIDI CUE**。配对前在主机导出 CUE 文件，在备机导入。跟随期间备机不发送。接管时只有启用的 CUE 内容一致且对应端口可用，才从当前位置继续发送。已经经过的事件不补发，包括故障检测间隔内的事件。
+- **MTC**。两台 Logic 都要向各自的 Pro Sync MTC In 发送相同帧率和起点的时间码，并提前选择各自的外发端口。主机开启转发后，备机可自动接续本机 MTC 输入。没有输入时显示等待，不生成时间码。虚拟端口可用不代表接收设备已接通。
+- **丢失确认**。启用自动接管后，主机依赖备机往返确认。约 350 ms 未获新确认时，主机暂停演出 MIDI。全断后备机最早在最后一次收到有效确认约 450 ms 后接管，静默超时或调度可能延长中断。即使只有备机故障，主机也可能关闭输出。结束受保护的会话后，请确认另一台没有发送，再手动开启。双机无法区分网络分区和设备故障，不能保证零中断或所有故障下绝无重复。
+- **保护条件**。手动关闭主机会发送主动断开通知。收到该通知、未就绪、本机回传停滞或本机未播放时，不会自动执行接管或强制播放。如果预约起播前确认全断，取消备机待发的播放。需要人工介入时可在「双机备份」断开并接管。
+
+### 按采样数校准起播
+
+1. 在备机将补偿归零。用同一录音设备同时录两路相同的清晰瞬态，左声道为主机，右声道为备机。使用至少 1 秒的双声道 WAV 或 AIFF，建议选一个没有长静音、没有持续单频和规律重复声的片段。不要使用分别录制、起点不一致的两个文件。
+2. 停止播放后，在备机「接管与校准 → 选择录音」读取文件。只在本机分析，不修改、播放或上传。应用比较最多九个时间窗口，报告主备偏差中位数和有效窗口的极差。可测范围约 ±20 ms。信号不唯一或有效窗口少于三个时不提供建议。
+3. 正的测量值表示备机更晚。例如 48 kHz 下测得备机晚 48 个采样，点「应用反向补偿」后，下次预约起播将提前 1 ms。也能手动输入采样数，负值提前、正值延后。波动过大时先检查时钟和音频缓冲。补偿只影响备机下次同步起播，不改变播放中音频，不在演出中追赶或变速。重启应用后补偿归零。
+4. 再录一次核验，比较整首开头和结尾。软件按样本间隔计算目标时间，并给 MIDI 播放包写入主机时间戳。Logic 控制面板的响应、插件延时、音频缓冲和独立声卡时钟仍可能产生偏差。测量分辨率和实际两机锁相精度是不同指标。持续锁相需要合适的硬件和同步配置，参见 [Apple Logic Pro 同步概述](https://support.apple.com/en-bh/guide/logicpro/lgcpfffd9371/mac)。
+
+### 双机实机验收
+
+- [ ] 分别用有线和 Wi-Fi 测试起播、暂停、停止、跳转、段尾循环和跨歌准备。检查各页面的时间码与 Logic 一致。
+- [ ] 双路播放过程中拔掉网线，确认单路提示，检查 Wi-Fi 跳转只有一次。接回并确认两路恢复，然后单独关闭 Wi-Fi 再重复。
+- [ ] 在实际插件和输出配置下，分轨录下主备同一瞬态，核对开头、最长曲目末尾及整场排练后的偏差。不要只看软件时钟。
+- [ ] 排练主机故障与双路全断，验证外部音频切换、备机自动接管、主动断开不误触发和灯光歌词仅单路发送。未通过排练前请保留独立备份方案。
 
 ## 激活、时间和更新
 
@@ -56,6 +120,7 @@ Apple 芯片，macOS 14 及以上。本机临时签名版本。在 Logic Pro 13.
 
 ## GuideCues 与语言
 
+- GuideCues 会居中显示在演出页内，播放控制仍可用。点右上角关闭、按 Esc 或点击面板外的空白处退出。
 - 在左侧打开 GuideCues，按分类或名称查找、试听，拖动音频文件到 Logic 编排区。应用内置 108 个 WAV，首次打开素材库会复制到 ~/Library/Application Support/Pro Sync/GuideCues。跨电脑使用时，请在 Logic 保存工程时一并复制音频。
 - 点右上角齿轮，在「语言 / Language」中切换中文和 English。工程中的名称和自建文件夹保留原文。
 
@@ -78,7 +143,7 @@ Apple 芯片，macOS 14 及以上。本机临时签名版本。在 Logic Pro 13.
 
 ## 源码
 
-使用 macOS Command Line Tools，在源码目录运行 ./build.sh 构建本机签名应用。退出 Pro Sync 后可运行 ./test.sh 测试虚拟端口与界面。
+安装包不含源码与签发工具。
 
 [Apple 控制面板端口](https://support.apple.com/en-asia/guide/logicpro/ctls718dd91b/12.3/mac/15.6) · [输出分配](https://support.apple.com/en-gb/guide/logicpro-css/ctls72226f1e/11.2/mac/14.4) · [标记导航](https://support.apple.com/guide/logicpro-css/marker-button-overview-ctls722283e4/mac)
 
@@ -88,11 +153,28 @@ Apple 芯片，macOS 14 及以上。本机临时签名版本。在 Logic Pro 13.
 
 Pro Sync is a live playback controller for Logic Pro. Build a setlist, jump between sections, loop a passage and control the mixer while Logic plays the audio. Demo mode is silent and sends no MIDI.
 
+### Rehearsal features
+
+Quit previous versions and use 0.9.3 on both Macs. The pairing protocol has changed. Keep it in a separate folder. The new features have passed local loopback tests. Rehearse on both physical Macs and show hardware before use.
+
+- Open MIDI CUE with Logic stopped. Map Pro Sync Lyrics and Pro Sync Lights in the receiving apps, or select hardware destinations. Keep these ports out of Logic instrument and synchronization inputs. Add Note, CC or PC actions per section. Offset 0 fires on entry. Loops retrigger cues. Test sends one live message even when Arm cues is off. Arm cues for playback. Demo and recording suppress output. Use Cue file to move a JSON cue sheet between matching projects. Import replaces the local cue list and preserves routing.
+- In [Logic Project Settings → Synchronization → MIDI](https://support.apple.com/en-us/102005), select Pro Sync MTC In and enable MTC. Select Pro Sync MTC or an external destination, then turn on Relay MTC. This passes through incoming quarter and full frames, without generating LTC.
+- Activate both Macs, open identical projects, verify Beats feedback and isolate the backup audio path. Stop both transports and turn off Logic cycle. In Dual Mac, start the primary and enter its LAN IP and pairing code on the backup. Choose matching modes. Use Ethernet on TCP 49283, Wi-Fi on 49284 or both on separate subnets. Enter both primary IPv4 addresses for dual operation. Allow local networking and inbound connections. Only marker names, order and positions are compared. Verify tempo, media and latency separately.
+- Start from a marker on the primary. Only Pro Sync play, pause, stop and marker jumps are mirrored, including loop returns. Direct Logic actions do not sync. A difference above 0.25 beats or a transport mismatch raises a warning. The millisecond estimate compares timestamped Beats feedback. Positive values mean this Mac is ahead. With auto-correction enabled, stable drift of 40–180 ms for two seconds can trigger a backup-only seek at the next marker. Check the result on the display. Allow at least 20 seconds between corrections. Unstable timing, loops, queued jumps or missing markers can prevent a correction. A seek may be audible. This does not guarantee sample lock. Auto takeover is enabled by default. After at least 0.3 seconds of matching, advancing playback, a running backup may take control on total link loss or a stalled primary. The active loop and queued jump can carry over within the same section. This sends no new play or locate message. The backup inherits the last confirmed cue and MTC switches independently. Import the same cue sheet, check each local output and supply matching Logic MTC on both Macs. Past cues are skipped. Missing or mismatched cue routes and absent MTC input can prevent output.
+
+In a protected session, the primary suspends show MIDI if acknowledgements lapse for about 350 ms, even if only the backup failed. After a link loss the backup waits at least about 450 ms from its last confirmation. Gaps and missed cues can occur. Check the other Mac before manually rearming after disconnect. A network partition can leave the primary running. Audio switching remains external. Rehearse a link failure before use.
+
+The display below Play is always present on Stage, Mixer, MIDI CUE and Dual Mac. It monitors Logic MTC even with external relay off, then falls back to the Logic LCD. Unknown fields use dashes. Demo uses simulated time.
+
+Paired starts allow 40 ms for Ethernet or 80 ms for Wi-Fi and dual operation. This is scheduling lead, not measured audio latency. Both paths carry the same commands with duplicate suppression. Monitor round trip, variation, missing acknowledgements, position stalls and drift. Rehearse cable and Wi-Fi failures separately. One remaining path keeps running and the missing path retries. If takeover is disabled or the backup is not ready, use manual control. After takeover, stop before re-pairing. Compare actual audio transients at the start and end of a full set.
+
+In **Failover & trim**, choose a single stereo WAV or AIFF recorded with a common clock. Use matching material on both sides, primary left and backup right. Measure with trim at zero, apply the inverse offset and record again. Trim affects the next scheduled backup start only, up to ±20 ms. Negative values advance the start. Settings reset on quit. One-sample measurement resolution does not guarantee sample-locked playback. This feature never changes audio routing, gain or mixer settings.
+
 ### Activation, clocks and updates
 
 Select Activate while activation is open. Pro Sync checks the signed status on GitHub without sending a device code. Activation remains valid offline after the window closes. Activate again after changing Macs or clearing credentials. Existing 0.8.2 licenses remain valid and can be imported via Restore previous license.
 
-Enable Clock and Timecode separately in settings. Timecode needs Accessibility, live reading and a visible hours/minutes/seconds LCD in Logic’s Tracks window. Disable launch checks if preferred. Stop playback and recording, check for updates and confirm download. After verification, confirm installation and restart. Use a writable folder and recheck Accessibility after upgrading.
+Enable Clock and Section clock separately in settings. Timecode needs Accessibility, live reading and a visible hours/minutes/seconds LCD in Logic’s Tracks window. Disable launch checks if preferred. Stop playback and recording, check for updates and confirm download. After verification, confirm installation and restart. Use a writable folder and recheck Accessibility after upgrading.
 
 ### Install and connect
 
@@ -139,7 +221,7 @@ Guide cues start disabled. Enable them to hear a matching clip on section change
 
 **Cue output** applies to section cues and library previews. Choose System default, a stereo pair or a single hardware channel. Mono cues play equally on both sides of a selected pair. A disconnected selected device silences cues. Reconnect, refresh devices and reselect the output. Check that the destination feeds the monitor mix.
 
-Open **GuideCues** to search, preview and drag any of 108 WAV files into Logic. Files are copied to `~/Library/Application Support/Pro Sync/GuideCues`. Include audio assets when moving a project to another computer.
+The GuideCues panel stays centered over Stage. Press Escape, click outside it or use its close button to dismiss it. Open **GuideCues** to search, preview and drag any of 108 WAV files into Logic. Files are copied to `~/Library/Application Support/Pro Sync/GuideCues`. Include audio assets when moving a project to another computer.
 
 ### Mixer and hardware outputs
 
@@ -149,4 +231,4 @@ A six-channel interface offers stereo pairs 1–2, 3–4 and 5–6 plus mono out
 
 ### Compatibility and source builds
 
-Tested with the Chinese interface of Logic Pro 13. Other languages, timing formats, meters and control-surface layouts may affect detection. If you have the source package, use macOS Command Line Tools and run `./build.sh`. Quit Pro Sync before running `./test.sh`.
+The previous release was tested with the Chinese interface of Logic Pro 13. Other languages, timing formats, meters and control-surface layouts may affect detection. Source and signing tools are excluded from the installation archive.
