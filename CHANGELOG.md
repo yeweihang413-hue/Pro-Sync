@@ -1,5 +1,23 @@
 # 更新日志 / Changelog
 
+## Pro Sync 0.10.1
+
+**Pro Sync 0.10.1 · 构建 20** 适用于 Apple 芯片 Mac，要求 macOS 14 或更高版本。请下载 **Pro-Sync-0.10.1-macOS-arm64.zip**。应用采用本机临时签名，未经 Apple 公证。
+
+- **USB 直连** 用数据线连接 iPhone 或 iPad，解锁并信任 Mac。在「移动控制」选择系统提供的「USB 直连」接口，开启后扫码。此模式无需 Wi-Fi 或个人热点。若地址变化，请使用最新二维码重新配对。
+- **全屏切换** 点击[移动控制台](https://pro-sync.pages.dev/remote/)左上角按钮。浏览器不支持全屏时切换至紧凑布局。要使用新版实控页面，请更新 Mac 端。
+- **双机接管** 修复主机播放头停滞前的最后一帧可能被跳过、使备机失去接管就绪状态的问题。
+
+仅在可信网络使用，本地 HTTP 未加密。已验证一台 iPhone 的 USB 网页访问。播放控制和全屏切换已在浏览器测试，演出前请用实际设备和工程联调。
+
+**Pro Sync 0.10.1 · Build 20** requires Apple silicon and macOS 14 or later. Ad hoc signed, not notarized by Apple.
+
+- Select USB direct when a compatible interface appears after connecting and trusting your Mac. Scan the current QR code. Wi-Fi and Personal Hotspot are unnecessary on this link.
+- Use the top-left fullscreen toggle or the compact fallback. Update the Mac app to get the new local control page.
+- Fixed a missed position update that could prevent takeover when the primary playhead stalled.
+
+Local HTTP is unencrypted. USB page access was checked on one iPhone. Rehearse controls, fullscreen and failover with your show equipment.
+
 ## Pro Sync 0.10.0
 
 **Pro Sync 0.10.0 · 构建 19** 适用于 Apple 芯片 Mac，要求 macOS 14 或更高版本。请下载 **Pro-Sync-0.10.0-macOS-arm64.zip**。应用采用本机临时签名，未经 Apple 公证。
